@@ -1,0 +1,220 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wentero Projects Hub</title>
+    <style>
+        :root {
+            --accent: #0078d4;
+            --bg-dark: #0a0a0a;
+            --glass: rgba(25, 25, 25, 0.7);
+            --border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background: var(--bg-dark);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+            padding: 40px 20px;
+        }
+
+        /* Анимированный фон в стиле Win 11 Bloom */
+        .background-blobs {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            background: #000;
+        }
+
+        .blob {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(0, 120, 212, 0.3) 0%, rgba(0, 0, 0, 0) 70%);
+            border-radius: 50%;
+            filter: blur(60px);
+            animation: move 20s infinite alternate;
+        }
+
+        .blob:nth-child(1) { top: -100px; left: -100px; animation-duration: 25s; }
+        .blob:nth-child(2) { bottom: -100px; right: -100px; background: radial-gradient(circle, rgba(28, 78, 216, 0.4) 0%, rgba(0, 0, 0, 0) 70%); animation-duration: 30s; }
+        .blob:nth-child(3) { top: 40%; left: 30%; width: 300px; height: 300px; background: radial-gradient(circle, rgba(0, 255, 255, 0.15) 0%, rgba(0, 0, 0, 0) 70%); }
+
+        @keyframes move {
+            from { transform: translate(0, 0) rotate(0deg); }
+            to { transform: translate(100px, 100px) rotate(360deg); }
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+            background: linear-gradient(to bottom, #fff, #888);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            width: 100%;
+            max-width: 1100px;
+            z-index: 1;
+        }
+
+        .card {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            opacity: 0;
+            animation: fadeInUp 0.8s forwards;
+        }
+
+        .card:nth-child(2) { animation-delay: 0.2s; }
+        .card:nth-child(3) { animation-delay: 0.4s; }
+
+        .card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: rgba(0, 120, 212, 0.5);
+            box-shadow: 0 20px 40px rgba(0, 120, 212, 0.2);
+        }
+
+        .card h2 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .card p {
+            font-size: 0.95rem;
+            color: #aaa;
+            line-height: 1.6;
+            margin-top: 15px;
+        }
+
+        .btn-open {
+            display: inline-block;
+            margin: 20px 0;
+            padding: 12px 40px;
+            background: var(--accent);
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(0, 120, 212, 0.4);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-open:hover {
+            background: #0086f0;
+            box-shadow: 0 6px 20px rgba(0, 120, 212, 0.6);
+            transform: scale(1.05);
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Адаптация под мобилки */
+        @media (max-width: 600px) {
+            header h1 { font-size: 1.8rem; }
+            .projects-grid { grid-template-columns: 1fr; }
+            .card { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="background-blobs">
+        <div class="blob"></div>
+        <div class="blob"></div>
+        <div class="blob"></div>
+    </div>
+
+    <header>
+        <h1>WENTERO PROJECTS</h1>
+    </header>
+
+    <main class="projects-grid">
+        <div class="card">
+            <div>
+                <h2>WorldEYE Fake Osint</h2>
+                <a href="https://wentero-player.github.io/WEFO/" class="btn-open">Открыть</a>
+            </div>
+            <p>Это фейковый осинт, создан был просто по приколу, реальных данных за собой не несёт ведь все фейк, зато стилизован под минимализм.</p>
+        </div>
+
+        <div class="card">
+            <div>
+                <h2>Fake Dox FMFG</h2>
+                <a href="https://wentero-player.github.io/varyaANDnastyaDOX/" class="btn-open">Открыть</a>
+            </div>
+            <p>Создан просто так для моих друзей, там есть даже сюжет про бубылду, фейк кредит на моих друзей так же присутствует.</p>
+        </div>
+
+        <div class="card">
+            <div>
+                <h2>Mega Kavardak</h2>
+                <a href="https://wentero-player.github.io/megaKavardak/" class="btn-open">Открыть</a>
+            </div>
+            <p>Просто потыкал куда то, и оно как то получилось.</p>
+        </div>
+    </main>
+
+    <script>
+        // Небольшой интерактив для фона: шарики слегка следят за мышью
+        document.addEventListener('mousemove', (e) => {
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+            
+            const blobs = document.querySelectorAll('.blob');
+            blobs.forEach((blob, index) => {
+                const speed = (index + 1) * 20;
+                blob.style.transform = `translate(${x * speed}px, ${y * speed}px)`;
+            });
+        });
+    </script>
+</body>
+</html>
